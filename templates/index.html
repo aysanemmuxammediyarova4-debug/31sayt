@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if selected_type %}{{ selected_type }} xonalar{% else %}Bizning shinam xonalarimiz{% endif %}</h2>
+
+<div class="room-grid">
+    {% for room in rooms %}
+    <div class="card">
+        <img src="{{ room.image_url }}" alt="Xona {{ room.room_number }}">
+        <div class="card-body">
+            <span class="badge">{{ room.room_type }}</span>
+            <h3>Xona №{{ room.room_number }}</h3>
+            <p>👥 <strong>Sig'imi:</strong> {{ room.capacity }} kishi</p>
+            <p>✨ <strong>Qulayliklar:</strong> {{ room.amenities }}</p>
+            <p class="price">{{ "{:,.0f}".format(room.price_per_night) }} so'm / kecha</p>
+            <a href="{{ url_for('room_detail', room_id=room.id) }}" class="btn">Xonani ko'rish / Bron qilish</a>
+        </div>
+    </div>
+    {% else %}
+    <p>Hozircha xonalar mavjud emas.</p>
+    {% endfor %}
+</div>
+{% endblock %}v

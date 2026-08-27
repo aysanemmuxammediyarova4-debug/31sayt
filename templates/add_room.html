@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Yangi xona qo'shish</h2>
+<form method="POST">
+    <input type="text" name="room_number" placeholder="Xona raqami (masalan: 102, 305)" required><br><br>
+    
+    <select name="room_type" required>
+        <option value="">Xona turini tanlang</option>
+        <option value="Standart">Standart</option>
+        <option value="Lyuks">Lyuks</option>
+        <option value="Oilaviy">Oilaviy</option>
+        <option value="VIP">VIP</option>
+    </select><br><br>
+
+    <input type="number" name="capacity" min="1" placeholder="Sig'imi (necha kishilik)" required><br><br>
+    <input type="number" name="price_per_night" placeholder="Bir kechalik narxi (so'm)" required><br><br>
+    <input type="text" name="amenities" placeholder="Qulayliklar (masalan: WiFi, TV, Konditsioner)" required><br><br>
+    <input type="url" name="image_url" placeholder="Xona rasm URL-manzili" required><br><br>
+    <textarea name="description" placeholder="Xona haqida batafsil ma'lumot" required></textarea><br><br>
+    
+    <button type="submit" class="btn">Xonani saqlash</button>
+</form>
+{% endblock %}
